@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - Perfume Store</title>
+
+    <style>
+        body{
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f7ff;
+        }
+
+        nav{
+            background: #0d47a1;
+            padding: 15px;
+        }
+
+        nav ul{
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li{
+            margin-right: 25px;
+        }
+
+        nav ul li a{
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* HERO */
+        .hero{
+            width: 50%;
+            height: 90px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            position: relative; /* مهم */
+        }
+
+        .hero-logo{
+            width: 70px;
+            height: 70px;
+        }
+
+        .hero-text{
+            position: absolute;
+            bottom: 30px;
+            left: 50px;
+            background: rgba(0,0,0,0.4);
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-size: 25px;
+        }
+
+        .container{
+            padding: 30px;
+        }
+
+        .products{
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card{
+            width: 250px;
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card img{
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .card h3{
+            color: #0d47a1;
+        }
+
+        .btn{
+            padding: 10px;
+            width: 100%;
+            background: #0d47a1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        footer{
+            background: #0d47a1;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="index.html">Search</a></li>
+        <li><a href="HTMLPage3.html">Account</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="project.html">Checkout</a></li>
+    </ul>
+</nav>
+
+<div class="hero">
+    <!-- اللوجو -->
+    <img src="perfume.jpg" alt="Logo" class="hero-logo">
+
+    
+</div>
+
+<div class="container">
+    <h2 style="color:#0d47a1;">Featured Perfumes</h2>
+
+    <div class="products">
+        <div class="card">
+            <img src="B.jpg">
+            <h3>Blue Spirit</h3>
+            <a href="cart.html"><button class="btn">Add to Cart</button></a>
+        </div>
+
+        <div class="card">
+            <img src="O.jpg">
+            <h3>Ocean Breeze</h3>
+            <a href="cart.html"><button class="btn">Add to Cart</button></a>
+        </div>
+
+        <div class="card">
+            <img src="S.jpg">
+            <h3>Sky Dream</h3>
+            <a href="cart.html"><button class="btn">Add to Cart</button></a>
+        </div>
+
+        <div class="card">
+            <img src="A.jpg">
+            <h3>Amber Night</h3>
+            <a href="cart.html"><button class="btn">Add to Cart</button></a>
+        </div>
+
+        <div class="card">
+            <img src="S Dior.jpg">
+            <h3>Sauvage</h3>
+            <a href="cart.html"><button class="btn">Add to Cart</button></a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2025 Perfume Store
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Account - Perfume Egypt</title>
+  <link rel="stylesheet" href="StyleSheet4.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+
+      <div class="header-right">
+       <nav>
+    <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="index.html">Search</a></li>
+        <li><a href="HTMLPage3.html">Account</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="project.html">Checkout</a></li>
+    </ul>
+</nav>
+        <div id="today" class="muted small">—</div>
+      </div>
+    </header>
+
+   
+
+    <main>
+
+  <section id="account">
+    <h2>Account Settings</h2>
+
+    <form id="accountForm" onsubmit="return handleSubmit(event)" novalidate>
+
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" required>
+
+      <div class="row">
+        <div class="col">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="col">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="+20 10xxxxxxxx" required>
+        </div>
+      </div>
+
+      <label for="address">Shipping Address</label>
+      <textarea id="address" name="address" rows="2"
+        placeholder="Enter your address"></textarea>
+
+      <hr>
+
+      <label for="password">Password</label>
+      <div class="pw-row">
+        <input type="password" id="password" name="password"
+          placeholder="Password" required>
+       
+      </div>
+
+      <div class="prefs">
+        <label>
+         
+          I want to receive offers and discounts by email
+          <input type="checkbox" id="newsletter">
+        </label>
+
+        <div class="small">
+          Account language:
+          <select id="lang">
+            <option>English</option>
+            <option>العربية</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary">Save Changes</button>
+        <button type="button" class="ghost" onclick="resetForm()">Reset</button>
+      </div>
+
+    </form>
+  </section>
+
+</main>
+</div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Changes saved</div>
+
+  <script src="Script2.js"></script>
+</body>
+</html>

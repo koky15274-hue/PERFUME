@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+<style>
+
+body{
+   margin:0;
+    background-color : #f7f7ff;
+    font-family:Arial;
+  
+}
+
+h2{
+    text-align:center;
+    margin-top: 35px;
+}
+
+.productBox{
+  padding:20px;
+      align-items:center;
+          display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+.productBox img{
+ width:120px;
+
+   opacity:.8;
+}
+
+.productBox img:hover{
+    opacity:1;
+}
+
+.productInfo{
+    width:60%;
+}
+
+.Piece{
+    width:90px;
+   
+}
+
+.removeBtn{
+    background-color:blue;
+    color:white;
+    border:none;
+    padding:8px;
+    border-radius:8px;
+}
+
+
+
+.totalBox{
+    text-align:center;
+    padding:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.checkout{
+    background-color:blue;
+    color:white;
+    padding:15px;
+    border-radius:15px;
+    width:200px;
+
+    font-size:18px;
+}
+
+
+*{
+  margin:0;
+  padding:0;
+  font-family:Arial;
+}
+
+.topnav {
+  overflow: hidden;
+  background-color: #0d47a1;
+  padding: 6px 20px;
+  border-bottom: 0;
+}
+
+.topnav a {
+  float: left;
+  color: white;
+  text-align: center;
+  padding: 10px 30px;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight:60;
+  border: none;
+
+.topnav a:hover {
+  background-color: #002f8e;
+}
+
+.topnav a.active {
+  background-color: #001c5c;
+}
+.logo-container {
+text-align: center;
+margin: 10px;
+}
+.logo {
+    height: 45px;
+
+}
+
+
+</style>
+</head>
+
+<body>
+  
+<div class="topnav">
+  <a class="active" href="home.html">Home</a>
+  <a href="index.html">Search</a>
+  <a href="HTMLPage3.html">Account</a>
+  <a href="cart.html">Cart</a>
+  <a href="project.html">Checkout</a>
+</div>
+
+<div class="logo-container">
+    
+<img src="perfume.jpg" alt="logo"  class="logo" height="90" >
+</div>
+
+
+
+<h2>Your Cart</h2>
+
+<hr>
+
+<div class="productBox" data-price="800">
+
+<img src="O.jpg">
+
+<div class="productInfo">
+<h3>Ocean Breeze</h3>
+<p>Price: 800 EGP</p>
+</div>
+
+<div>
+<label>Piece:</label>
+<input type="number" value="0" min="0">
+<br><br>
+<button class="removeBtn">Remove</button>
+</div>
+</div>
+
+
+<div class="productBox" data-Price="900">
+
+<img src="B.jpg">
+
+<div class="productInfo">
+<h3>Blue Spirit</h3>
+<p>Price: 900 EGP</p>
+</div>
+
+<div>
+<label>Piece:</label>
+<input type="number" value="0" min="0">
+<br><br>
+<button class="removeBtn">Remove</button>
+</div>
+
+</div>
+
+
+<div class="totalBox">
+Total : 0 EGP
+</div>
+
+<div style="text-align:center; margin-bottom: 30px;">
+<button class="checkout">Checkout</button></a>
+</div>
+
+
+</div>
+
+
+
+</body>
+<script>
+let totalBox = document.querySelector(".totalBox");
+let checkoutBtn = document.querySelector(".checkout");
+
+
+function updateTotal() {
+  let total = 0;
+  document.querySelectorAll(".productBox").forEach(product => {
+    let price = parseInt(product.dataset.price);
+    let qty = parseInt(product.querySelector("input").value) || 0;
+ 
+    total += price * qty;
+  });
+
+  totalBox.innerText = "Total : " +total+ " EGP";
+}
+
+document.querySelectorAll('input[type="number"]').forEach(input => {
+  input.addEventListener("input", updateTotal);
+
+});
+document.querySelectorAll(".removeBtn").forEach(btn => {
+  btn.addEventListener("click", function () {
+    this.closest(".productBox").remove();
+    updateTotal();
+  });
+});
+
+checkoutBtn.addEventListener("click", function () {
+  let totalText = totalBox.innerText;
+window.location.href="project.html";
+});
+
+
+
+
+updateTotal();
+
+
+</script>
+</html>
+
+

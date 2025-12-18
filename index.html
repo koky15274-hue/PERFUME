@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perfumes</title>
+  <style>
+    /* الخط الأساسي */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f7ff;
+    direction: rtl;
+    text-align: center;
+}
+/* Navigation Bar */
+        nav{
+            background: #0d47a1; /* dark blue */
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        nav ul{
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+            gap: 25px;
+            justify-content: flex-start;
+            direction: ltr;
+        }
+        nav ul li{
+            margin-right: 25px;
+        }
+        nav ul li a{
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        nav ul li a:hover{
+            color: #bbdefb;
+        }
+
+/* الحاوية */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+    padding-top: 20px;
+}
+
+/* العنوان والصورة */
+.perfume-pic img {
+    width: 150px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    margin: 10px 0 20px;
+    font-size: 26px;
+    color: #444;
+}
+
+/* مربع البحث */
+.search {
+    margin-top: 10px;
+}
+
+.search input {
+    width: 60%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    outline: none;
+}
+
+.search button {
+    padding: 12px 20px;
+    background: blue;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.search button:hover {
+    background: #5b52e6;
+}
+
+/* الصور */
+.images {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+.images img {
+    width: 150px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* تأثير عند الوقوف */
+.images img:hover {
+    transform: scale(1.06);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+  </style>
+</head>
+<body>
+
+    <nav>
+    <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="index.html">Search</a></li>
+        <li><a href="HTMLPage3.html">Account</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="project.html">Checkout</a></li>
+    </ul>
+</nav>
+
+
+  <div class="container">
+    <header>
+      <div class="perfume-pic">
+  <img src="perfume.jpg" alt="Perfume" />
+</div>
+      <h1>  Search about Perfumes</h1>
+      
+      <div class="search" aria-hidden="true">
+        <input type="text" placeholder="  Search about Perfumes">
+        <button>Search</button>
+     <div class="images">
+     <a href="cart.html"><img src="S.jpg" alt="Sky Dream" /></a>
+     <a href="cart.html"> <img src="B.jpg" alt="Blue Spirit" /></a>  
+     <a href="cart.html"><img src="O.jpg" alt="Ocean Breeze" /></a>
+     <a href="cart.html"><img src="A.jpg" alt="Amber Night" /></a>
+     <a href="cart.html"><img src="S Dior.jpg" alt="Sauvage" /></a>
+      </div>
+     
+     
+    </div>
+    </header>
+
+   
+  </div>
+</body>
+<script>
+  // البحث الحقيقي
+const searchInput = document.querySelector(".search input");
+const images = document.querySelectorAll(".images img");
+
+searchInput.addEventListener("input", function () {
+    let value = searchInput.value.toLowerCase();
+
+    images.forEach(img => {
+        const name = img.alt.toLowerCase();
+
+        if (name.includes(value)) {
+            img.style.display = "block"; // يظهر
+        } else {
+            img.style.display = "none";  // يختفي
+        }
+    });
+});
+
+</script>
+</html>

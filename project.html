@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout Page - Perfumes</title>
+<link rel="stylesheet" type="text/css" href="styleproject.css">
+</head>
+<body>
+  <nav>
+    <ul>
+   <li><a href="home.html">Home</a></li>
+   <li><a href="index.html">Search</a></li>
+   <li><a href="HTMLPage3.html">Account</a></li>
+   <li><a href="cart.html">Cart</a></li>
+   <li><a href="project.html">Checkout</a></li>
+    </ul>
+</nav>
+<br>
+<br>
+<img src="perfume.jpg"width="50" height="50" >
+<h3><strong>Billing Address</trong></h3>
+<form id="form1" name="form1" method="post" action="">
+    <label>Street Address:</label>
+    <input type="text" name="address" id="address" size="50" /><br><br>
+
+    <label>City:</label>
+    <input type="text" name="city" id="city" size="30" /><br><br>
+
+    <label>Postal Code:</label>
+    <input type="text" name="postal" id="postal" size="20" /><br><br>
+
+    <label>Country:</label>
+    <input type="text" name="country" id="country" size="30" /><br><br>
+</form>
+
+<h3><strong>Contact Information</strong></h3>
+<form id="form2" name="form2" method="post" action="">
+    <label>First Name:</label>
+    <input name="firstName" type="text" id="firstName" size="30" /><br><br>
+
+    <label>Last Name:</label>
+    <input name="lastName" type="text" id="lastName" size="30" /><br><br>
+
+    <label>Email:</label>
+    <input name="email" type="text" id="email" size="30" /><br><br>
+
+    <label>Phone Number:</label>
+    <input name="phone" type="text" id="phone" size="30" /><br><br>
+</form>
+
+<h3><strong>Shipping Method</strong></h3>
+<form id="form3" name="form3" method="post" action="">
+    <label><input type="radio" name="shipping" value="Standard" /> Standard Shipping</label><br>
+    <label><input type="radio" name="shipping" value="Express" /> Express Shipping</label><br>
+    <label><input type="radio" name="shipping" value="Pickup" /> Pickup / In-Store</label><br><br>
+</form>
+
+<h3><strong>Order Summary</strong></h3>
+<div id="orderSummary"></div>
+
+<h3><strong>Payment Method</strong></h3>
+<form id="form5" name="form5" method="post" action="">
+    <label><input type="radio" name="payment" value="COD" /> Cash on Delivery</label><br><br>
+</form>
+
+<p>
+  <input type="checkbox" name="saveInfo" id="saveInfo" />
+  <label for="saveInfo">Save this information for next time</label>
+</p>
+
+<form id="form6" name="form6" method="post" action="">
+  <input type="submit" name="completeOrder" id="completeOrder" value="Complete Order" />
+</form>
+
+<script>
+// 🟦 هنا بوسي بيجي الربط مع صفحة Cart
+// لو صفحة cart خزنت البيانات كده:
+// localStorage.setItem("cartData", JSON.stringify(cart));
+
+let cart = JSON.parse(localStorage.getItem("cartData")) || [];
+
+// 🟦 عرض المنتجات في order summary ديناميكي
+let box = document.getElementById("orderSummary");
+
+let subtotal = 0;
+
+cart.forEach(item => {
+    subtotal += item.price * item.quantity;
+
+    box.innerHTML += `
+      <p>
+        <img src="${item.image}" width="60"><br>
+        ${item.name}<br>
+        Qty: ${item.quantity}<br>
+        Price: $${item.price}
+      </p>
+      <hr>
+    `;
+});
+
+box.innerHTML += `<strong>Subtotal: $${subtotal}</strong>`;
+</script>
+
+</body>
+</html>
